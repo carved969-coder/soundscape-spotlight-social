@@ -26,7 +26,7 @@ export const FRAMES: Record<string, Frame> = {
 };
 
 export const FONTS: Record<string, { label: string; family: string }> = {
-  default: { label: "Default", family: "'Inter Tight', system-ui, sans-serif" },
+  default: { label: "Default", family: "inherit" },
   bebas: { label: "Bold", family: "'Bebas Neue', sans-serif" },
   pacifico: { label: "Script", family: "'Pacifico', cursive" },
   playfair: { label: "Elegant", family: "'Playfair Display', serif" },
@@ -35,10 +35,6 @@ export const FONTS: Record<string, { label: string; family: string }> = {
   marker: { label: "Marker", family: "'Permanent Marker', cursive" },
   orbitron: { label: "Future", family: "'Orbitron', sans-serif" },
 };
-
-export function appFontFamily(font: string): string {
-  return FONTS[font]?.family ?? "'Inter Tight', system-ui, sans-serif";
-}
 
 const POS: CSSProperties[] = [
   { top: -10, right: -8, fontSize: "1.4em" },
