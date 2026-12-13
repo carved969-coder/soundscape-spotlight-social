@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Link as LinkIcon, MapPin, Pause, Play, Star, X } from "lucide-react";
-import { TrackRow, Waveform } from "@/components/sc";
+import { Link as LinkIcon, MapPin, X } from "lucide-react";
+import { TrackRow } from "@/components/sc";
 import { useApp, type Profile } from "@/lib/store";
 import { BADGES, FONTS, FRAMES, Framed, THEMES } from "@/lib/frames";
 import { lovable } from "@/integrations/lovable/index";
@@ -11,9 +11,9 @@ export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
       { title: "Your Profile — Wavecloud" },
-      { name: "description", content: "Customize your banner, avatar, accent color and spotlight track." },
+      { name: "description", content: "Customize your banner, avatar, accent color and profile badges." },
       { property: "og:title", content: "Your Profile — Wavecloud" },
-      { property: "og:description", content: "Customize your banner, avatar, accent color and spotlight track." },
+      { property: "og:description", content: "Customize your banner, avatar, accent color and profile badges." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -152,14 +152,13 @@ function Editor({ onClose }: { onClose: () => void }) {
         <label className="flex items-center justify-between text-sm">Show likes, playlists & reposts counts
           <input type="checkbox" checked={p.showStats} onChange={(e) => setP({ ...p, showStats: e.target.checked })} className="h-5 w-5 accent-[var(--primary)]" />
         </label>
-        {p.spotlight && <button onClick={() => setP({ ...p, spotlight: null })} className="mt-3 text-sm text-destructive">Remove Spotlight track</button>}
       </Section>
     </div>
   );
 }
 
 function ProfilePage() {
-  const { profile: p, likes, reposts, playlists, history, current, playing, playTrack, toggle, time, duration, user, accountStatus, accountBusy, signOut, retryAccount } = useApp();
+  const { profile: p, likes, reposts, playlists, history, playTrack, user, accountStatus, accountBusy, signOut, retryAccount } = useApp();
   const [authErr, setAuthErr] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
   const google = async () => {
@@ -173,8 +172,6 @@ function ProfilePage() {
   };
   const [tab, setTab] = useState<"Tracks" | "Likes" | "Playlists" | "Reposts">("Tracks");
   const [edit, setEdit] = useState(false);
-  const sp = p.spotlight;
-  const spActive = sp && current?.id === sp.id;
   const lists = { Tracks: history, Likes: likes, Reposts: reposts };
   return (
     <div>
@@ -207,29 +204,6 @@ function ProfilePage() {
         {p.bio && <p className="mt-3 text-sm leading-relaxed text-foreground/90">{p.bio}</p>}
         {p.website && <a href={p.website.startsWith("http") ? p.website : `https://${p.website}`} target="_blank" rel="noreferrer" className="mt-1 flex items-center gap-1 text-sm text-primary"><LinkIcon className="h-3.5 w-3.5" />{p.website.replace(/^https?:\/\//, "")}</a>}
         {p.tags && <div className="mt-2.5 flex flex-wrap gap-1.5">{p.tags.split(",").map((t) => t.trim()).filter(Boolean).map((t) => <span key={t} className="rounded-full bg-secondary px-3 py-0.5 text-xs text-muted-foreground">#{t}</span>)}</div>}
-
-        <div className="mt-5 rounded-xl border border-border bg-card p-3">
-          <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground"><Star className="h-3.5 w-3.5 fill-primary text-primary" /> Spotlight</p>
-          {sp ? (
-            <div className="flex gap-3">
-              <button onClick={() => (spActive ? toggle() : playTrack(sp))} className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md">
-                <img src={sp.thumb} alt="" className="h-full w-full scale-[1.35] object-cover" />
-                <div className="absolute inset-0 flex items-center justify-center bg-background/40">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background">
-                    {spActive && playing ? <Pause className="h-4 w-4 fill-current" /> : <Play className="ml-0.5 h-4 w-4 fill-current" />}
-                  </span>
-                </div>
-              </button>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold">{sp.title}</p>
-                <p className="truncate text-xs text-muted-foreground">{sp.artist}</p>
-                <div className="mt-1"><Waveform id={sp.id} progress={spActive && duration ? time / duration : 0} height={28} bars={50} /></div>
-              </div>
-            </div>
-          ) : (
-            <p className="text-sm text-muted-foreground">Pin a track: tap ⋯ on any song and choose "Set as Spotlight".</p>
-          )}
-        </div>
 
         <div className="mt-5 flex border-b border-border">
           {(["Tracks", "Likes", "Playlists", "Reposts"] as const).map((t) => (

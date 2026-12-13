@@ -2,7 +2,7 @@ import logo from "@/assets/logo.png";
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import {
-  Heart, Home, Library, ListPlus, MoreHorizontal, Pause, Play, Repeat2, Search, SkipBack, SkipForward, ChevronDown, User, Star,
+  Heart, Home, Library, ListPlus, MoreHorizontal, Pause, Play, Repeat2, Search, SkipBack, SkipForward, ChevronDown, User,
 } from "lucide-react";
 import { fmt, useApp } from "@/lib/store";
 import type { Track } from "@/lib/youtube.functions";
@@ -57,7 +57,7 @@ export function Waveform({ id, progress, onSeek, bars = 70, height = 44 }: { id:
 }
 
 export function TrackRow({ t, list }: { t: Track; list: Track[] }) {
-  const { playTrack, current, playing, isLiked, toggleLike, playlists, addToPlaylist, toggleRepost, reposts, profile, setProfile } = useApp();
+  const { playTrack, current, playing, isLiked, toggleLike, playlists, addToPlaylist, toggleRepost, reposts } = useApp();
   const [menu, setMenu] = useState(false);
   const active = current?.id === t.id;
   return (
@@ -91,9 +91,6 @@ export function TrackRow({ t, list }: { t: Track; list: Track[] }) {
           <Link to="/artist/$artistId" params={{ artistId: artistForTrack(t).id }} onClick={() => setMenu(false)} className="flex w-full items-center gap-2 rounded px-3 py-2 hover:bg-foreground/10"><User className="h-4 w-4" /> View artist</Link>
           <button className="flex w-full items-center gap-2 rounded px-3 py-2 hover:bg-foreground/10" onClick={() => { toggleRepost(t); setMenu(false); }}>
             <Repeat2 className="h-4 w-4" /> {reposts.some((r) => r.id === t.id) ? "Remove repost" : "Repost"}
-          </button>
-          <button className="flex w-full items-center gap-2 rounded px-3 py-2 hover:bg-foreground/10" onClick={() => { setProfile({ ...profile, spotlight: t }); setMenu(false); }}>
-            <Star className="h-4 w-4" /> Set as Spotlight
           </button>
           <p className="px-3 pt-2 text-xs text-muted-foreground">Add to playlist</p>
           {playlists.length === 0 && <p className="px-3 py-2 text-xs text-muted-foreground">Create one in Library</p>}
