@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Link as LinkIcon, MapPin, Pause, Play, Shuffle, Star, X } from "lucide-react";
+import { Link as LinkIcon, MapPin, Pause, Play, Star, X } from "lucide-react";
 import { TrackRow, Waveform } from "@/components/sc";
 import { useApp, type Profile } from "@/lib/store";
 import { BADGES, FONTS, FRAMES, Framed, THEMES } from "@/lib/frames";
@@ -176,13 +176,6 @@ function ProfilePage() {
   const sp = p.spotlight;
   const spActive = sp && current?.id === sp.id;
   const lists = { Tracks: history, Likes: likes, Reposts: reposts };
-  const playList = tab !== "Playlists" && lists[tab].length ? lists[tab] : likes.length ? likes : history;
-  const playFirst = () => { if (playList[0]) playTrack(playList[0], playList); };
-  const shufflePlay = () => {
-    if (!playList.length) return;
-    const shuffled = [...playList].sort(() => Math.random() - 0.5);
-    playTrack(shuffled[0]!, shuffled);
-  };
   return (
     <div>
       <div className="h-36 w-full" style={{ background: p.banner.startsWith("data:") ? `url(${p.banner}) center/cover` : p.banner }} />
@@ -210,14 +203,6 @@ function ProfilePage() {
         )}
         <div className="mt-4 flex items-center justify-between">
           <Button disabled={accountBusy || accountStatus.startsWith("Couldn't load")} variant="secondary" onClick={() => setEdit(true)} className="rounded-full px-5 py-1.5 text-sm font-semibold">Edit profile</Button>
-          <div className="flex items-center gap-3">
-            <button onClick={shufflePlay} disabled={!playList.length} aria-label="Shuffle" className="p-2 text-muted-foreground hover:text-foreground disabled:opacity-40">
-              <Shuffle className="h-5 w-5" />
-            </button>
-            <button onClick={playFirst} disabled={!playList.length} aria-label="Play" className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background disabled:opacity-40">
-              <Play className="ml-0.5 h-5 w-5 fill-current" />
-            </button>
-          </div>
         </div>
         {p.bio && <p className="mt-3 text-sm leading-relaxed text-foreground/90">{p.bio}</p>}
         {p.website && <a href={p.website.startsWith("http") ? p.website : `https://${p.website}`} target="_blank" rel="noreferrer" className="mt-1 flex items-center gap-1 text-sm text-primary"><LinkIcon className="h-3.5 w-3.5" />{p.website.replace(/^https?:\/\//, "")}</a>}
