@@ -2,7 +2,7 @@ import type React from "react";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Track } from "./youtube.functions";
 import type { User } from "@supabase/supabase-js";
-import { FONTS, THEMES } from "./frames";
+import { appFontFamily, THEMES } from "./frames";
 import { useAccountData } from "./use-account-data";
 import type { AccountData, AppPrefs } from "./account-data";
 import { usePlayback } from "./use-playback";
@@ -186,7 +186,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         signOut: account.signOut, retryAccount: account.retry,
       }}
     >
-      <ThemeVars accent={profile.accent} theme={profile.theme} prefs={profile.appPrefs} />
+      <ThemeVars accent={profile.accent} theme={profile.theme} font={profile.nameFont} prefs={profile.appPrefs} />
       <audio ref={playback.audioRef} preload="metadata" aria-hidden="true" />
       <div style={{ display: "contents" }}>
       <div style={{ position: "fixed", left: -10, top: -10, width: 1, height: 1, overflow: "hidden" }}>
@@ -210,7 +210,7 @@ const RADII: Record<AppPrefs["radius"], string> = {
   pill: "1.5rem",
 };
 
-function ThemeVars({ accent, theme, prefs }: { accent: string; theme: string; prefs: AppPrefs }) {
+function ThemeVars({ accent, theme, font, prefs }: { accent: string; theme: string; font: string; prefs: AppPrefs }) {
   useEffect(() => {
     const t = THEMES[theme] ?? THEMES["midnight"];
     if (!t) return;
@@ -225,13 +225,13 @@ function ThemeVars({ accent, theme, prefs }: { accent: string; theme: string; pr
       "--card-foreground": fg, "--popover-foreground": fg, "--muted-foreground": t.mutedFg,
       "--primary-foreground": black ? fg : bg,
       "--radius": RADII[prefs.radius] ?? RADII.classic,
-      "--app-font": FONTS[prefs.appFont]?.family || "'Inter Tight', system-ui, sans-serif",
+      "--app-font": appFontFamily(font),
       "--wallpaper": prefs.wallpaper ? `url(${prefs.wallpaper})` : "none",
       "--wallpaper-dim": String(Math.max(0.1, Math.min(0.95, prefs.wallpaperDim / 100))),
     };
     document.documentElement.dataset["blackAccent"] = String(black);
     document.documentElement.dataset["surface"] = prefs.surface;
     Object.entries(v).forEach(([k, x]) => r.setProperty(k, x));
-  }, [accent, theme, prefs]);
+  }, [accent, theme, font, prefs]);
   return null;
 }

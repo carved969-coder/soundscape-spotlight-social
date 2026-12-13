@@ -110,10 +110,11 @@ function Editor({ onClose }: { onClose: () => void }) {
           ))}
         </div>
       </Section>
-      <Section title="Name font">
+      <Section title="App font">
+        <p className="mb-3 text-xs text-muted-foreground">Applies throughout the app when you save.</p>
         <div className="grid grid-cols-2 gap-2">
           {Object.entries(FONTS).map(([id, f]) => (
-            <button key={id} onClick={() => setP({ ...p, nameFont: id })} className={`truncate rounded-xl px-3 py-2.5 text-base ${p.nameFont === id ? "bg-foreground/15 ring-2 ring-primary" : "bg-foreground/5"}`} style={{ fontFamily: f.family }}>{p.name || f.label}</button>
+            <button key={id} aria-label={`${f.label} font`} aria-pressed={p.nameFont === id} onClick={() => setP({ ...p, nameFont: id })} className={`truncate rounded-xl px-3 py-2.5 text-base ${p.nameFont === id ? "bg-foreground/15 ring-2 ring-primary" : "bg-foreground/5"}`} style={{ fontFamily: f.family }}>{p.name || f.label}</button>
           ))}
         </div>
       </Section>
@@ -182,7 +183,7 @@ function ProfilePage() {
             {p.avatar ? <img src={p.avatar} alt="" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-3xl font-bold" style={{ color: p.accent }}>{p.name[0]}</div>}
           </Framed>
         </div>
-        <h1 className="mt-3 text-2xl font-extrabold tracking-tight" style={{ fontFamily: FONTS[p.nameFont]?.family }}>{p.name}</h1>
+        <h1 className="mt-3 text-2xl font-extrabold tracking-tight">{p.name}</h1>
         {p.showBadges && (p.badges ?? []).length > 0 && (
           <div className="mt-2 inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1.5">
             {p.badges.filter((id) => BADGES[id]).map((id) => (
