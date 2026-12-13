@@ -18,3 +18,4 @@
 - Artist profiles use real YouTube channel IDs and metadata; label legacy name-only entries as search results rather than verified catalogs.
 - Store followed artists in the existing account library JSON through the account hook so owner-only saving and sign-out isolation also apply to follows.
 - Keep YouTube response parsing in a server-only helper shared by search and artist functions; never call a server function from another server function.
+- Profile badge discovery combines local PNGs with CDN `.png.asset.json` pointers; give non-legacy icons explicit labels in `src/lib/frames.tsx`.

@@ -140,8 +140,8 @@ function Editor({ onClose }: { onClose: () => void }) {
           {Object.entries(BADGES).map(([id, b]) => {
             const on = (p.badges ?? []).includes(id);
             return (
-              <button key={id} onClick={() => setP({ ...p, badges: on ? p.badges.filter((x) => x !== id) : [...(p.badges ?? []), id] })} className={`flex flex-col items-center gap-1 rounded-2xl p-2 ${on ? "bg-foreground/15 ring-2 ring-primary" : "bg-foreground/5 opacity-60"}`}>
-                <img src={b.img} alt={b.label} className="h-12 w-12 object-contain drop-shadow-lg" />
+              <button key={id} aria-pressed={on} onClick={() => setP({ ...p, badges: on ? p.badges.filter((x) => x !== id) : [...(p.badges ?? []), id] })} className={`flex flex-col items-center gap-1 rounded-2xl p-2 ${on ? "bg-foreground/15 ring-2 ring-primary" : "bg-foreground/5 opacity-60"}`}>
+                <img src={b.img} alt={b.label} width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12 object-contain drop-shadow-lg" />
                 <span className="text-center text-[10px] leading-tight">{b.label}</span>
               </button>
             );
@@ -196,7 +196,7 @@ function ProfilePage() {
         {p.showBadges && (p.badges ?? []).length > 0 && (
           <div className="mt-2 inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1.5">
             {p.badges.filter((id) => BADGES[id]).map((id) => (
-              <img key={id} src={BADGES[id]?.img} alt={BADGES[id]?.label} title={BADGES[id]?.label} className="h-8 w-8 object-contain drop-shadow" />
+              <img key={id} src={BADGES[id]?.img} alt={BADGES[id]?.label} title={BADGES[id]?.label} width={32} height={32} className="h-8 w-8 object-contain drop-shadow" />
             ))}
           </div>
         )}

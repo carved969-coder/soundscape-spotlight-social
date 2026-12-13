@@ -44,20 +44,42 @@ const POS: CSSProperties[] = [
 ];
 
 const badgeFiles = import.meta.glob("../assets/badges/*.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const uploadedBadgeFiles = import.meta.glob("../assets/badges/*.png.asset.json", { eager: true, import: "default" }) as Record<string, { url: string }>;
+
+const BADGE_LABELS: Record<string, string> = {
+  "symbol-hash": "Green Hashtag",
+  "rank-green": "Green Rank",
+  "spark-green": "Green Sparkles",
+  "crown-gold": "Gold Crown",
+  "tools-blue": "Blue Tools",
+  "fox-red": "Red Rank",
+  "link-blue": "Blue Link",
+  "helmet-astronaut": "Astronaut",
+  "shield-purple": "Purple Shield",
+  "shield-orange": "Orange Shield",
+  "key-green": "Green Key",
+  "code-blue": "Blue Code",
+  "key-gold": "Gold Key",
+};
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const badgeImages = [
+  ...Object.entries(badgeFiles),
+  ...Object.entries(uploadedBadgeFiles).map(([path, asset]) => [path, asset.url] as const),
+];
+
 export const BADGES: Record<string, { label: string; img: string }> = Object.fromEntries(
-  Object.entries(badgeFiles).map(([path, url]) => {
-    const id = path.split("/").pop()!.replace(".png", "");
+  badgeImages.map(([path, url]) => {
+    const id = path.split("/").pop()!.replace(/\.png(?:\.asset\.json)?$/, "");
     const [kind, ...rest] = id.split("-");
     const c = cap(rest.join("-"));
-    const label =
+    const legacyLabel =
       kind === "pad" ? `${c} Controller` :
       kind === "level" ? (rest[0] === "star" ? "Star Level" : `Level ${rest[0]}`) :
       kind === "monitor" ? `${c} Streamer` :
       kind === "sword" ? `${c} Sword` :
       `${c} Gift`;
-    return [id, { label, img: url }];
+    return [id, { label: BADGE_LABELS[id] ?? legacyLabel, img: url }];
   }),
 );
 
